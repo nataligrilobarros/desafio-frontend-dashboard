@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  template: `
+    <div class="container py-3">
+      <app-dashboard></app-dashboard>
+    </div>
+  `
 })
-export class AppComponent {
-  title = 'desafio-dashboard-angular13';
-}
+export class AppComponent {}

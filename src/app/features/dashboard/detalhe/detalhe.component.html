@@ -1,0 +1,21 @@
+<div class="p-3">
+  <div *ngIf="!vendas.length" class="text-muted">Sem vendas para este produto.</div>
+  <table class="table table-sm" *ngIf="vendas.length">
+    <thead>
+      <tr>
+        <th>Quantidade</th>
+        <th>Preço unitário</th>
+        <th>Valor total</th>
+        <th>Linha</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let v of vendas">
+        <td>{{ v.quantidade }}</td>
+        <td>{{ v.preco_unitario | currencyBr }}</td>
+        <td>{{ v.valor_total | currencyBr }}</td>
+        <td>{{ v.linha }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

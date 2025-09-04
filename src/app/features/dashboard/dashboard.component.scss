@@ -1,0 +1,15 @@
+.card { margin-bottom: 1rem; }
+
+.kpi {
+  border: 0;
+  .p-card {
+    border: 0;
+  }
+}
+:host ::ng-deep .p-card {
+  border-radius: 14px;
+}
+:host ::ng-deep .p-datatable .p-datatable-header {
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}

@@ -1,0 +1,11 @@
+<div class="custom-file">
+  <label for="csvInput" class="form-label">Importar CSV de Vendas</label>
+  <input
+    id="csvInput"
+    type="file"
+    class="form-control"
+    accept=".csv,text/csv"
+    (change)="onFileChange($event)"
+    aria-label="Selecionar arquivo CSV de vendas"
+  />
+</div>

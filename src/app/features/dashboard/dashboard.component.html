@@ -1,0 +1,115 @@
+<div class="container-fluid py-3">
+
+  <div class="mb-3">
+    <h1 class="h3 mb-0">Relatório de Vendas</h1>
+    <small class="text-muted">Faça upload do CSV e visualize métricas, tabela e gráfico.</small>
+    <hr>
+  </div>
+
+  <!-- Upload -->
+  <app-upload (fileParsed)="onFileParsed($event)"></app-upload>
+  <br>
+  <!-- Alerts -->
+  <div class="my-3" *ngIf="alertMsg">
+    <div class="alert" [ngClass]="{'alert-success': alertType==='success', 'alert-danger': alertType==='danger'}">
+      {{ alertMsg }}
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="row g-3" *ngIf="agregados.length" style="margin-top: 20px;">
+    <div class="col-md-4">
+      <p-card class="shadow-sm kpi">
+        <div class="text-muted small">Produto mais vendido</div>
+        <div class="h4 my-2">{{ produtoTop?.produto || '-' }}</div>
+        <div class="small">Qtd: <strong>{{ produtoTop?.quantidade || 0 }}</strong></div>
+      </p-card>
+    </div>
+
+    <div class="col-md-4">
+      <p-card class="shadow-sm kpi">
+        <div class="text-muted small">Total geral</div>
+        <div class="h4 my-2">{{ totalGeral | currencyBr }}</div>
+        <div class="small">Soma de todos os itens</div>
+      </p-card>
+    </div>
+
+    <div class="col-md-4">
+      <p-card class="shadow-sm kpi">
+        <label for="filtro" class="form-label mb-2">Filtrar por produto</label>
+        <input id="filtro" type="text" class="form-control"
+               (input)="aplicarFiltro($any($event.target).value)"
+               placeholder="Ex.: Camiseta, Tênis..." />
+      </p-card>
+    </div>
+  </div>
+
+  <!-- Gráfico -->
+  <p-card class="shadow-sm mt-3" *ngIf="agregados.length">
+    <p-chart type="bar" [data]="chartData" [options]="chartOptions"></p-chart>
+  </p-card>
+
+  <!-- Tabela -->
+  <p-card class="shadow-sm mt-3" *ngIf="agregados.length">
+    <p-table
+      [value]="agregadosFiltrados"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[5,10,20,50]"
+      sortMode="multiple"
+      responsiveLayout="scroll"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first}–{last} de {totalRecords}"
+      [emptyMessage]="'Nenhum resultado encontrado.'"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="produto">Produto <p-sortIcon field="produto"></p-sortIcon></th>
+          <th pSortableColumn="quantidade" class="text-end">Quantidade <p-sortIcon field="quantidade"></p-sortIcon></th>
+          <th pSortableColumn="valor_total" class="text-end">Valor Total <p-sortIcon field="valor_total"></p-sortIcon></th>
+          <th class="text-center">Ações</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>{{ row.produto }}</td>
+          <td class="text-end">{{ row.quantidade }}</td>
+          <td class="text-end">{{ row.valor_total | currencyBr }}</td>
+          <td class="text-center">
+            <button pButton type="button" label="Detalhes" class="p-button-text p-button-sm"
+                    (click)="abrirDetalhe(row.produto)"></button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+  <br>
+  <div class="d-flex justify-content-end mb-3" *ngIf="agregados.length">
+  <button pButton type="button"
+          label="Voltar / Selecionar outro arquivo"
+          icon="pi pi-arrow-left"
+          class="p-button-secondary p-button-sm"
+          (click)="resetarUpload()">
+  </button>
+</div>
+
+  <!-- Modal -->
+<ng-template #detalheTpl>
+  <div class="modal-header">
+    <h5 class="modal-title">
+      Detalhes do produto: <strong>{{ produtoSelecionado }}</strong>
+    </h5>
+  <button type="button" class="btn btn-sm btn-light" aria-label="Fechar"
+            (click)="modalRef?.hide()">
+      <i class="pi pi-times"></i>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <app-detalhe [produto]="produtoSelecionado"
+                 [vendas]="vendasProdutoSelecionado">
+    </app-detalhe>
+  </div>
+</ng-template>
+</div>
